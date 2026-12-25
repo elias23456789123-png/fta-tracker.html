@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FTA 4x25 Tracker</title>
+<meta name="claude:search" content="Trainingstracker und Punkte-Rechner für einen 4-Wochen-FTA-Plan ohne Laufen. Man hakt Übungen ab, trägt Ist-Werte und Testresultate ein, sieht die FTA-Punkte und vergleicht die Zyklen. Dunkles, sportliches Design für iPhone und iPad.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FTA Tracker">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{--bg:#0a0b0d;--card:#14161a;--line:#272b33;--text:#f5f7fa;--mute:#9aa3b2;--acc:#c6ff3d;--warn:#ff6b4a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+@media (min-width:700px){main{max-width:720px}}
+h1{font-size:1.7rem;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 span{color:var(--acc)}
+.sub{color:var(--mute);font-size:.85rem}
+h2{font-size:.8rem;color:var(--mute);text-transform:uppercase;letter-spacing:.12em;margin:22px 0 8px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:8px 14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0a0b0d}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.weeks button{padding:8px 4px;min-width:0}
+.weeks small{display:block;font-weight:600;opacity:.8;font-size:.75rem}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:10px}
+.lbl{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:5px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.task.done{border-color:var(--acc)}
+.head{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;border:2px solid var(--mute);border-radius:8px;display:grid;place-content:center;cursor:pointer}
+input[type=checkbox]:checked{background:var(--acc);border-color:var(--acc)}
+input[type=checkbox]:checked::after{content:"✓";color:#0a0b0d;font-weight:900;font-size:20px}
+.name{font-weight:800}
+.plan{color:var(--mute);font-size:.9rem}
+input[type=text],select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:48px;padding:8px 12px;margin-top:10px;font-size:16px}
+.prev{font-size:.8rem;color:var(--mute);margin-top:6px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.days button{padding:0;font-size:.85rem;min-width:0}
+.total{text-align:center}
+.total b{display:block;font-size:3.6rem;font-weight:900;line-height:1.1;color:var(--acc);font-variant-numeric:tabular-nums}
+.total b small{font-size:1.2rem;color:var(--mute)}
+.th{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pts{font-weight:900;font-size:1.5rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pts small{font-size:.8rem;color:var(--mute)}
+.task input.big{font-size:1.4rem;font-weight:800}
+.gap{font-size:.85rem;margin-top:8px}
+.gap.err{color:var(--warn)}
+.task .bar{margin-top:10px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:12px}
+th:last-child,td:last-child{padding-right:12px}
+tbody tr:last-child td{border-bottom:0}
+th{color:var(--mute);font-weight:700}
+td small{display:block;color:var(--mute)}
+tr.cur td{background:#c6ff3d14}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details ul{padding-left:18px;margin-top:8px;display:grid;gap:6px;font-size:.92rem}
+.stop{border-left:4px solid var(--warn);background:var(--card);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.88rem;margin-top:14px}
+.note{font-size:.8rem;color:var(--mute);margin-top:10px}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(92vw,420px);margin:auto}
+dialog::backdrop{background:#000b}
+dialog .row{margin-top:16px;justify-content:flex-end}
+#msg{min-height:1.4em;color:var(--acc);font-size:.88rem;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <h1>FTA <span>4x25</span></h1>
+  <p class="sub">Universeller Trainingsplan, ohne Laufen</p>
+
+  <h2>Zyklus</h2>
+  <div class="row" id="cycles"></div>
+
+  <div class="tabs">
+    <button type="button" id="tabTrain">Training</button>
+    <button type="button" id="tabTest">4-Wochen-Test</button>
+  </div>
+
+  <section id="train">
+    <select id="progvar" aria-label="Progressions-Variable dieses Zyklus">
+      <option value="">Progression in diesem Zyklus: noch offen</option>
+      <option value="dist">Progression: Distanz / Winkel</option>
+      <option value="sek">Progression: Sekunden</option>
+      <option value="pause">Progression: Pause</option>
+    </select>
+    <h2>Woche</h2>
+    <div class="weeks" id="weeks"></div>
+    <div class="panel">
+      <div><div class="lbl"><span id="wl"></span><span id="wp"></span></div><div class="bar"><i id="wb"></i></div></div>
+      <div><div class="lbl"><span id="cl"></span><span id="cp"></span></div><div class="bar"><i id="cb"></i></div></div>
+      <div><div class="lbl"><span id="al"></span><span id="ap"></span></div><div class="bar"><i id="ab"></i></div></div>
+    </div>
+    <p class="stop"><b>Sofort stoppen</b> bei Hüftabsacken, Rundrücken oder stechendem Sehnenschmerz.</p>
+    <div id="tasks"></div>
+  </section>
+
+  <section id="test" hidden>
+    <h2 id="testTitle"></h2>
+    <div class="panel total">
+      <div><b><span id="sum">0</span><small> / 100</small></b><p class="plan" id="sumInfo"></p></div>
+      <div class="bar"><i id="sumBar"></i></div>
+    </div>
+    <p class="stop"><b>Reihenfolge:</b> zuerst Sprung und Stoss, dann Rumpf und Balance. Bei Hüftabsacken, Rundrücken oder stechendem Sehnenschmerz sofort stoppen.</p>
+    <div id="fields" style="margin-top:14px"></div>
+    <h2>Verlauf</h2>
+    <div id="history"></div>
+    <p class="note">Punkte nach der BASPO-Tabelle zum Fitnesstest der Armee (Männer und Frauen nutzen dieselbe Werteskala). Es zählt die erreichte Stufe, ohne Aufrunden. Der offizielle FTA hat zusätzlich einen Ausdauerlauf (total 125 Punkte), der hier nicht mitzählt.</p>
+    <p class="note">Offizieller Einbeinstand: je Bein ein Versuch, max. 60 s. Augen zu ab Sekunde 10, Kopf zusätzlich in den Nacken ab Sekunde 20.</p>
+  </section>
+
+  <h2>Plan</h2>
+  <details>
+    <summary>Grundgerüst (3x/Woche + täglich kurz)</summary>
+    <ul>
+      <li><b>Einheit A (Explosivität &amp; Landung):</b> Standweitsprung + Medizinballstoss</li>
+      <li><b>Einheit B (Rhythmus &amp; Ermüdung):</b> Rumpfkrafttest (60 BPM) + Einbeinstand</li>
+      <li><b>Einheit C (Transfer &amp; Technik):</b> Kombi-Session (Sprung-Technik, Wurf-Winkel, Rumpf-Kontrolle)</li>
+      <li><b>Täglich (2–3 Min.):</b> Mikro-Einbeinstand (z. B. nach dem Zähneputzen)</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Steuerregeln</summary>
+    <ul>
+      <li><b>Reihenfolge:</b> Immer zuerst Sprung/Stoss (frisches ZNS), dann Rumpf/Balance.</li>
+      <li><b>Progression:</b> Pro Zyklus nur eine Variable steigern (Distanz/Winkel, Sekunden oder Pause).</li>
+      <li><b>Abbruchregel:</b> Bei Hüftabsacken, Rundrücken oder stechendem Sehnenschmerz sofort stoppen.</li>
+      <li><b>Tapering:</b> Letzte 4–6 Tage vor dem Test nur locker mobilisieren und 1x kurz testen.</li>
+    </ul>
+  </details>
+
+  <h2>Daten</h2>
+  <div class="row">
+    <button type="button" id="reset">Woche zurücksetzen</button>
+    <button type="button" id="export">Export JSON / Backup</button>
+    <button type="button" id="import">Import JSON</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <p id="msg" role="status"></p>
+</main>
+
+<dialog id="dlg">
+  <p id="dlgText"></p>
+  <div class="row"><button type="button" id="no">Abbrechen</button><button type="button" id="yes" aria-pressed="true">Ja</button></div>
+</dialog>
+
+<script>
+"use strict";
+const KEY = "fta4x25-v1";
+const WEEK_NAMES = ["Basis & Technik", "Volumen & Tempo", "Peak / Max-Reiz", "Deload / Entlastung"];
+const SHORT = ["Basis", "Volumen", "Peak", "Deload"];
+const PLAN = [
+  ["4x4 Sprünge (85–90 %, Pause 2–3 Min.)", "4x5 Chest Passes + 3x3 Sitz-Stösse", "3x 60–90 Sek. (saubere Technik)", "3x (20s normal / 20s Augen zu / 20s Kopf in Nacken) pro Bein"],
+  ["5x3 Sprünge + 3x3 Box Jumps", "5x4 Sitz-Stösse (Winkel filmen & prüfen)", "2x bis ca. 75 % der aktuellen Max-Zeit", "2x 60 Sek. pro Bein (weiche Unterlage/Matte)"],
+  ["3–4x 2–3 Max-Versuche (Distanz messen, Pause 3 Min.)", "4x3 Max-Stösse (Pause 3 Min.)", "1x Max-Test (Abbruch bei Technikfehler)", "2x 60 Sek. pro Bein (harter Boden, exakte Testregeln)"],
+  ["3x3 locker (70–75 %)", "3x3 locker (70–75 %)", "2x 45–60 Sek. (nur Rhythmus)", "1x 60 Sek. pro Bein (Konservierung)"]
+];
+const GROUPS = [
+  ["Einheit A · zuerst", [["sw", "Standweitsprung", 0, "Distanz in m, Sätze x Wdh."], ["mb", "Medizinballstoss (2 kg)", 1, "Distanz in m, Sätze x Wdh."]]],
+  ["Einheit B · danach", [["rk", "Rumpfkrafttest (60 BPM)", 2, "Sekunden pro Satz"], ["eb", "Einbeinstand", 3, "Sekunden links / rechts"]]],
+  ["Einheit C", [["kc", "Kombi-Session", "Sprung-Technik, Wurf-Winkel, Rumpf-Kontrolle", "Notiz zur Technik"]]],
+  ["Täglich", [["mi", "Mikro-Einbeinstand", "2–3 Min., z. B. nach dem Zähneputzen", "Notiz"]]]
+];
+const IDS = GROUPS.flatMap(g => g[1].map(t => t[0]));
+const DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+
+// Mindestleistung für 1, 2, ... 25 Punkte (Sprung/Stoss in cm, Rumpf/Bein in s)
+const TABLE = {
+  sw: [165,170,175,180,185,190,195,200,205,210,215,220,225,230,235,240,245,250,255,260,265,270,275,280,285],
+  mb: [410,420,430,440,450,470,490,510,530,550,570,590,610,630,650,670,690,710,730,750,770,790,810,830,850],
+  rk: [5,10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,145,160,175,190,210,230,250,270,290],
+  eb: [11,14,17,20,23,26,29,31,33,35,37,39,41,43,45,47,49,51,54,58,64,71,79,88,100]
+};
+const TESTS = [
+  // id, Name, Kurzname, Einheit, Faktor zur Tabelle, Maximum, Beispiel
+  ["sw", "Standweitsprung", "Sprung", "m", 100, 4, "2.65"],
+  ["mb", "Medizinballstoss 2 kg", "Stoss", "m", 100, 15, "7.10"],
+  ["rk", "Rumpfkrafttest", "Rumpf", "s", 1, 900, "195"],
+  ["eb", "Einbeinstand (beide Beine)", "Bein", "s", 1, 120, "90"]
+];
+const $ = id => document.getElementById(id);
+
+// null = leer, NaN = ungültig
+function parse(id, text) {
+  const s = String(text ?? "").trim().replace(",", ".");
+  if (!s) return null;
+  const t = TESTS.find(x => x[0] === id), n = Number(s);
+  return /^(\d+(\.\d*)?|\.\d+)$/.test(s) && n <= t[5] ? n : NaN;
+}
+function points(id, value) {
+  const factor = TESTS.find(x => x[0] === id)[4];
+  const v = Math.floor(value * factor + 1e-6);
+  return TABLE[id].filter(min => v >= min).length;
+}
+const show = (id, p) => { const factor = TESTS.find(x => x[0] === id)[4], v = TABLE[id][p - 1] / factor; return factor === 100 ? v.toFixed(2) + " m" : v + " s"; };
+function score(c) {
+  const test = state.cycles[c]?.test || {};
+  const each = {}; let sum = 0, n = 0;
+  for (const [id] of TESTS) {
+    const v = parse(id, test[id]);
+    if (v === null || Number.isNaN(v)) continue;
+    each[id] = { v, p: points(id, v) };
+    sum += each[id].p; n++;
+  }
+  return { each, sum, n };
+}
+
+const fresh = () => ({ v: 1, cycle: 1, week: 1, count: 4, tab: "train", cycles: {} });
+const freshCycle = () => ({ prog: "", weeks: {}, test: {} });
+
+// Nimmt nur bekannte Felder an (schützt vor kaputten Backups); alte Backups ohne Test bleiben gültig
+function clean(raw) {
+  if (!raw || raw.v !== 1 || typeof raw.cycles !== "object" || !raw.cycles) throw new Error("Kein gültiges Backup");
+  const int = (x, max, d) => Number.isInteger(x) && x >= 1 && x <= max ? x : d;
+  const s = fresh();
+  s.count = Math.max(4, int(raw.count, 99, 4));
+  s.cycle = int(raw.cycle, s.count, 1);
+  s.week = int(raw.week, 4, 1);
+  s.tab = raw.tab === "test" ? "test" : "train";
+  for (let c = 1; c <= s.count; c++) {
+    const src = raw.cycles[c];
+    if (!src) continue;
+    const out = s.cycles[c] = freshCycle();
+    if (["dist", "sek", "pause"].includes(src.prog)) out.prog = src.prog;
+    for (const [id] of TESTS)
+      if (typeof src.test?.[id] === "string") out.test[id] = src.test[id].slice(0, 12);
+    for (let w = 1; w <= 4; w++) {
+      for (const id of IDS) {
+        const t = src.weeks?.[w]?.[id];
+        if (!t) continue;
+        (out.weeks[w] ||= {})[id] = {
+          done: t.done === true,
+          val: typeof t.val === "string" ? t.val.slice(0, 500) : "",
+          days: DAYS.map((_, i) => t.days?.[i] === true)
+        };
+      }
+    }
+  }
+  return s;
+}
+
+let state = fresh(), storageOk = true;
+try {
+  const saved = localStorage.getItem(KEY);
+  if (saved) state = clean(JSON.parse(saved));
+} catch (e) {
+  storageOk = false;
+  // Unlesbare Daten aufheben, bevor sie überschrieben werden
+  try { localStorage.setItem(KEY + "-defekt", localStorage.getItem(KEY)); } catch (_) {}
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); }
+  catch (e) { say("Speichern nicht möglich. Bitte Backup exportieren."); }
+}
+const say = t => $("msg").textContent = t;
+const cycleData = () => state.cycles[state.cycle] ||= freshCycle();
+
+const peek = (c, w, id) => state.cycles[c]?.weeks[w]?.[id];
+function entry(id) {
+  const w = cycleData().weeks[state.week] ||= {};
+  return w[id] ||= { done: false, val: "", days: DAYS.map(() => false) };
+}
+function weekPct(c, w) {
+  const sum = IDS.reduce((a, id) => {
+    const t = peek(c, w, id);
+    if (!t) return a;
+    return a + (id === "mi" ? t.days.filter(Boolean).length / 7 : t.done ? 1 : 0);
+  }, 0);
+  return sum / IDS.length * 100;
+}
+const cyclePct = c => [1, 2, 3, 4].reduce((a, w) => a + weekPct(c, w), 0) / 4;
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+}
+function toggle(label, on, click) {
+  const b = el("button", { type: "button", onclick: click }, label);
+  b.setAttribute("aria-pressed", on);
+  return b;
+}
+function go(patch) { Object.assign(state, patch); save(); say(""); render(); }
+
+function setBar(prefix, label, val) {
+  $(prefix + "l").textContent = label;
+  $(prefix + "p").textContent = Math.round(val) + " %";
+  $(prefix + "b").style.width = val + "%";
+}
+function updateProgress() {
+  let all = 0;
+  for (let c = 1; c <= state.count; c++) all += cyclePct(c);
+  setBar("w", "Woche " + state.week, weekPct(state.cycle, state.week));
+  setBar("c", "Zyklus " + state.cycle, cyclePct(state.cycle));
+  setBar("a", "Insgesamt (" + state.count + " Zyklen)", all / state.count);
+  $("weeks").replaceChildren(...[1, 2, 3, 4].map(w => {
+    const b = toggle("W" + w, state.week === w, () => go({ week: w }));
+    b.append(el("small", {}, SHORT[w - 1], el("br"), Math.round(weekPct(state.cycle, w)) + "%"));
+    return b;
+  }));
+}
+
+function card(id, name, plan, hint) {
+  const t = peek(state.cycle, state.week, id) || { done: false, val: "", days: [] };
+  const daily = id === "mi";
+  const box = el("div", { className: "task" });
+  const info = el("div", {}, el("div", { className: "name" }, name), el("div", { className: "plan" }, plan));
+  if (daily) {
+    if (t.days.length && t.days.every(Boolean)) box.classList.add("done");
+    box.append(info, el("div", { className: "days" }, ...DAYS.map((d, i) => toggle(d, !!t.days[i], () => {
+      const e = entry(id);
+      e.days[i] = !e.days[i];
+      save(); render();
+      document.querySelectorAll(".days button")[i].focus({ preventScroll: true });
+    }))));
+  } else {
+    if (t.done) box.classList.add("done");
+    const chk = el("input", { type: "checkbox", checked: t.done });
+    chk.onchange = () => {
+      entry(id).done = chk.checked;
+      box.classList.toggle("done", chk.checked);
+      save(); updateProgress();
+    };
+    box.append(el("label", { className: "head" }, chk, info));
+  }
+  const inp = el("input", { type: "text", value: t.val, placeholder: "IST: " + hint, maxLength: 500 });
+  inp.setAttribute("aria-label", "IST-Wert " + name);
+  inp.oninput = () => { entry(id).val = inp.value; save(); };
+  box.append(inp);
+  const prev = peek(state.cycle - 1, state.week, id)?.val;
+  if (prev) box.append(el("div", { className: "prev" }, "Zyklus " + (state.cycle - 1) + ": " + prev));
+  return box;
+}
+
+// Testkarten werden nur beim Zykluswechsel neu gebaut, damit beim Tippen der Fokus bleibt
+function testCard([id, name, , unit, , , example]) {
+  const inp = el("input", { type: "text", id: "t-" + id, className: "big", inputMode: unit === "m" ? "decimal" : "numeric",
+    value: state.cycles[state.cycle]?.test[id] || "", placeholder: "z. B. " + example, maxLength: 12, autocomplete: "off" });
+  inp.setAttribute("aria-label", name + " in " + (unit === "m" ? "Metern" : "Sekunden"));
+  inp.oninput = () => { cycleData().test[id] = inp.value; save(); updateTest(); };
+  const pts = el("div", { className: "pts", id: "p-" + id });
+  const gap = el("div", { className: "gap", id: "g-" + id });
+  const bar = el("i", { id: "b-" + id });
+  return el("div", { className: "task", id: "k-" + id },
+    el("div", { className: "th" }, el("div", {}, el("div", { className: "name" }, name), el("div", { className: "plan" }, unit === "m" ? "in Metern" : "in Sekunden" + (id === "eb" ? ", max. 120" : ""))), pts),
+    inp, el("div", { className: "bar" }, bar), gap);
+}
+
+function updateTest() {
+  const { each, sum, n } = score(state.cycle);
+  for (const [id, , , unit] of TESTS) {
+    const r = each[id], p = r ? r.p : 0;
+    const bad = Number.isNaN(parse(id, state.cycles[state.cycle]?.test[id]));
+    $("p-" + id).replaceChildren(r ? String(p) : "–", el("small", {}, " / 25"));
+    $("b-" + id).style.width = p * 4 + "%";
+    $("k-" + id).classList.toggle("done", p === 25);
+    let text = "Noch kein Resultat. 25 Punkte ab " + show(id, 25) + ".";
+    if (bad) text = unit === "m" ? "Ungültig. Bitte in Metern eingeben, z. B. 2.65." : id === "eb" ? "Ungültig. Sekunden von 0 bis 120." : "Ungültig. Bitte in Sekunden eingeben, z. B. 195.";
+    else if (r) text = p === 25 ? "Maximum erreicht." : `Noch ${25 - p} Punkte bis 25 (ab ${show(id, 25)}). Nächster Punkt ab ${show(id, p + 1)}.`;
+    $("g-" + id).textContent = text;
+    $("g-" + id).classList.toggle("err", bad);
+  }
+  $("sum").textContent = sum;
+  $("sumBar").style.width = sum + "%";
+  $("sumInfo").textContent = n === 4 ? (sum === 100 ? "Maximum erreicht." : `Noch ${100 - sum} Punkte bis 100.`)
+    : `Zwischenstand: ${n} von 4 Disziplinen erfasst, ${100 - sum} Punkte bis 100.`;
+  renderHistory();
+}
+
+function renderHistory() {
+  const rows = []; let last = null;
+  for (let c = 1; c <= state.count; c++) {
+    const { each, sum, n } = score(c);
+    if (!n) continue;
+    const cells = TESTS.map(([id, , , unit]) => {
+      const r = each[id];
+      return r ? el("td", {}, unit === "m" ? r.v.toFixed(2) : String(r.v), el("small", {}, r.p + " P")) : el("td", {}, "–");
+    });
+    // Differenz nur zwischen vollständigen Tests
+    const diff = n === 4 && last !== null ? sum - last : null;
+    const note = n < 4 ? n + "/4" : diff === null ? "" : (diff > 0 ? "+" : "") + diff;
+    if (n === 4) last = sum;
+    rows.push(el("tr", { className: c === state.cycle ? "cur" : "" }, el("td", {}, "Z" + c), ...cells, el("td", {}, el("b", {}, String(sum)), el("small", {}, note))));
+  }
+  if (!rows.length) return $("history").replaceChildren(el("p", { className: "plan" }, "Noch keine Tests. Dein erstes Resultat erscheint hier."));
+  const head = el("tr", {}, ...["Zyklus", ...TESTS.map(t => t[2]), "Total"].map(h => el("th", {}, h)));
+  $("history").replaceChildren(el("div", { className: "scroll" }, el("table", {}, el("thead", {}, head), el("tbody", {}, ...rows))));
+}
+
+function render() {
+  const cyc = [];
+  for (let c = 1; c <= state.count; c++) cyc.push(toggle(String(c), state.cycle === c, () => go({ cycle: c })));
+  const add = el("button", { type: "button", onclick: () => go({ count: state.count + 1, cycle: state.count + 1, week: 1 }) }, "+");
+  add.setAttribute("aria-label", "Zyklus hinzufügen");
+  if (state.count < 99) cyc.push(add);
+  $("cycles").replaceChildren(...cyc);
+
+  const isTest = state.tab === "test";
+  $("train").hidden = isTest;
+  $("test").hidden = !isTest;
+  $("reset").hidden = isTest;
+  $("tabTrain").setAttribute("aria-pressed", !isTest);
+  $("tabTest").setAttribute("aria-pressed", isTest);
+  $("progvar").value = state.cycles[state.cycle]?.prog || "";
+
+  const out = [el("h2", {}, "Woche " + state.week + " – " + WEEK_NAMES[state.week - 1])];
+  for (const [title, tasks] of GROUPS) {
+    out.push(el("h2", {}, title));
+    for (const [id, name, plan, hint] of tasks)
+      out.push(card(id, name, typeof plan === "number" ? PLAN[state.week - 1][plan] : plan, hint));
+  }
+  $("tasks").replaceChildren(...out);
+  updateProgress();
+
+  $("testTitle").textContent = "4-Wochen-Test (Zyklus " + state.cycle + ")";
+  $("fields").replaceChildren(...TESTS.map(testCard));
+  updateTest();
+}
+
+function ask(text, onYes) {
+  $("dlgText").textContent = text;
+  $("yes").onclick = () => { $("dlg").close(); onYes(); };
+  $("dlg").showModal();
+}
+$("no").onclick = () => $("dlg").close();
+$("tabTrain").onclick = () => go({ tab: "train" });
+$("tabTest").onclick = () => go({ tab: "test" });
+$("progvar").onchange = e => { cycleData().prog = e.target.value; save(); };
+
+$("reset").onclick = () => ask("Woche " + state.week + " in Zyklus " + state.cycle + " zurücksetzen? Häkchen und IST-Werte werden gelöscht. Testresultate bleiben.", () => {
+  delete state.cycles[state.cycle]?.weeks[state.week];
+  go({});
+  say("Woche zurückgesetzt.");
+});
+
+// In Claude läuft der Download über die Plattform, als eigene Seite über Teilen-Menü oder Link
+const claudeDl = window.claude?.use ? window.claude.use("downloads") : null;
+$("export").onclick = async () => {
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const filename = `fta-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
+  const data = JSON.stringify(state, null, 2);
+  try {
+    if (claudeDl) {
+      const dl = await claudeDl;
+      if (!dl) return say("Export ist in dieser Ansicht nicht verfügbar.");
+      await dl.save({ filename, data });
+    } else {
+      const file = new File([data], filename, { type: "application/json" });
+      if (navigator.maxTouchPoints > 1 && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] });
+      } else {
+        const url = URL.createObjectURL(file);
+        el("a", { href: url, download: filename }).click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }
+    say("Backup erstellt: " + filename);
+  } catch (e) { say("Export abgebrochen oder fehlgeschlagen."); }
+};
+
+$("import").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  try {
+    const next = clean(JSON.parse(await f.text()));
+    ask("Backup importieren? Alle aktuellen Daten werden ersetzt.", () => { state = next; go({}); say("Backup importiert."); });
+  } catch (err) { say("Import fehlgeschlagen: keine gültige Backup-Datei."); }
+};
+
+render();
+if (!storageOk) say("Gespeicherte Daten konnten nicht geladen werden.");
+</script>
+</body>
+</html>
